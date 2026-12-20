@@ -1,1 +1,1 @@
-
+export default function L(){return(<div className="pt-6" aria-busy="true"><span className="sr-only">Calculating worth…</span><div className="skeleton h-16 w-64 rounded-2xl"/><div className="skeleton mt-10 h-72 w-full rounded-2xl"/></div>)}
