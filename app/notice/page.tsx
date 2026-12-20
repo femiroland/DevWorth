@@ -1,1 +1,4 @@
-
+const T:Record<string,[string,string]>={verify:["Subscription confirmed","You’ll get occasional DevWorth product updates. Every email has an unsubscribe link."],unsubscribe:["You’re unsubscribed","No more product emails will be sent to that address."],invalid:["That link isn’t valid","It may be incomplete or expired. Subscribe again from the homepage."],error:["Something went wrong","Please try the link again in a moment."]};
+export const metadata={title:"DevWorth"};
+export default async function P({searchParams}:{searchParams:Promise<{m?:string}>}){const {m=""}=await searchParams;const [h,b]=T[m]??T.invalid;
+ return(<div className="mt-16 rounded-2xl border border-white/10 bg-white/[.04] p-8 backdrop-blur"><h1 className="text-2xl font-semibold">{h}</h1><p className="mt-2 text-white/60">{b}</p><a href="/" className="mt-6 inline-block underline">Back to DevWorth</a></div>)}
