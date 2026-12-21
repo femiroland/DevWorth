@@ -1,3 +1,4 @@
+import {ogMeta} from "@/lib/og";
 import {getRepo,GhError} from "@/lib/github";import {repoBreakdown,usd,r2} from "@/lib/score";import Counter from "@/components/Counter";import Method from "@/components/Method";import ShareBar from "@/components/ShareBar";
 type P={params:Promise<{owner:string;repo:string}>};
 export async function generateMetadata({params}:P){const {owner,repo}=await params;return{title:`${owner}/${repo} on DevWorth`}}
