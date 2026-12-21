@@ -1,10 +1,11 @@
+import {ogMeta} from "@/lib/og";
 import {getProfile,GhError} from "@/lib/github";import {profileScore,usd,r2} from "@/lib/score";import Method from "@/components/Method";import ShareBar from "@/components/ShareBar";import Counter from "@/components/Counter";import type {Metadata} from "next";
 type P={params:Promise<{user:string}>};
-export async function generateMetadata({params}:P):Promise<Metadata>{const {user}=await params;return{title:`${user} on DevWorth`,description:`Estimated GitHub profile value for ${user}.`}}
-export default async function Page({params}:P){
- const {user}=await params;
- try{const p=await getProfile(user);const s=profileScore(p.repos,p.user.followers);
- return(<article className="pt-6">
+export async function generateMetadata({params}:P):Promise<Metadata>{
+ const {user}=await params,title=`${user} on DevWorth`;let img=`/api/card?t=${encodeURIComponent("@"+user)}`,desc=`Estimated GitHub profile value for ${user}.`;
+ try{const p=await getProfile(user),s=profileScore(p.repos,p.user.followers);
+  img=`/api/card?t=${encodeURIComponent("@"+p.user.login)}&v=${encodeURIComponent(usd(s.total))}&st=${s.stars}&c=${p.user.followers}&f=${s.forks}`;desc=`${p.user.login}’s GitHub profile is estimated at ${usd(s.total)}. Illustrative estimate.`}catch{}
+ return ogMeta(title,desc,img)}
   <div className="flex items-center gap-4"><img src={p.user.avatar_url} alt="" width={64} height={64} className="rounded-full border border-white/10"/>
    <div><h1 className="text-2xl font-semibold">{p.user.name??p.user.login}</h1><a className="text-white/55 hover:text-white" href={p.user.html_url}>@{p.user.login}</a></div></div>
   <p className="mt-10 text-sm text-white/50">Estimated profile value</p>
