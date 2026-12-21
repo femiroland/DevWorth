@@ -1,11 +1,11 @@
+import {ogMeta} from "@/lib/og";
 import {analyzeSite,SiteError,CAP_VALUE} from "@/lib/website";import Counter from "@/components/Counter";import {usd} from "@/lib/score";
 export const revalidate=3600;
 type P={params:Promise<{host:string}>};
-export async function generateMetadata({params}:P){const {host}=await params;return{title:`${decodeURIComponent(host)} on DevWorth`}}
-export default async function Page({params}:P){
- const {host}=await params;
- try{const a=await analyzeSite(decodeURIComponent(host));
- return(<article className="pt-6">
+export async function generateMetadata({params}:P){
+ const host=decodeURIComponent((await params).host),title=`${host} on DevWorth`;let img=`/api/card?t=${encodeURIComponent(host)}`,desc=`Estimated value of ${host} from public signals.`;
+ try{const a=await analyzeSite(host);img=`/api/card?t=${encodeURIComponent(a.host)}&v=${encodeURIComponent(usd(a.value))}`;desc=`${a.host} is estimated at ${usd(a.value)} from public signals. Illustrative estimate.`}catch{}
+ return ogMeta(title,desc,img)}
   <p className="text-sm text-white/50">Website estimate</p><h1 className="text-2xl font-semibold">{a.host}</h1>
   <p className="metal mt-8 bg-clip-text text-6xl font-semibold tracking-tight text-transparent sm:text-8xl [-webkit-background-clip:text]"><Counter to={a.value}/></p>
   <p className="mt-2 text-sm text-white/45">Illustrative estimate from observable public signals (score {a.score}/100). Not a verified market or sale price.</p>
