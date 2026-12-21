@@ -11,3 +11,14 @@ body{background:#0a0a0b;color:#f4f5f6;font-family:ui-sans-serif,system-ui,-apple
 
 .metal{border-radius:inherit}
 body{background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:48px 48px}
+/* Global UI scale: 0.6 = 40% smaller on every device */
+html {
+  zoom: 0.6;
+}
+
+/* Stops the sideways scroll and off-center layout in your second screenshot */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
