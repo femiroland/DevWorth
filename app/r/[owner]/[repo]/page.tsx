@@ -6,6 +6,12 @@ export async function generateMetadata({params}:P){
  try{const {repo:r,contributors}=await getRepo(`${owner}/${repo}`),b=repoBreakdown({stars:r.stargazers_count,forks:r.forks_count,contrib:contributors,pushed:r.pushed_at});
   img=`/api/card?t=${encodeURIComponent(r.full_name)}&v=${encodeURIComponent(usd(b.value))}&st=${r.stargazers_count}&c=${contributors}&f=${r.forks_count}`;desc=`${r.full_name} is estimated at ${usd(b.value)}. Illustrative estimate.`}catch{}
  return ogMeta(title,desc,img)}
+export default async function Page({params}:P){
+ const {owner,repo}=await params;
+ try{const {repo:r,contributors}=await getRepo(`${owner}/${repo}`);
+  const b=repoBreakdown({stars:r.stargazers_count,forks:r.forks_count,contrib:contributors,pushed:r.pushed_at});
+  const rows:[string,number][]=[["Stars",b.stars],["Forks",b.forks],["Contributors",b.contrib],["Base",b.base]];
+  return(<article className="pt-6">
    <p className="text-sm text-white/50">Repository estimate</p><h1 className="text-2xl font-semibold"><a href={r.html_url} className="hover:underline">{r.full_name}</a></h1>
    {r.description&&<p className="mt-2 max-w-2xl text-white/60">{r.description}</p>}
    <p className="metal mt-8 bg-clip-text text-6xl font-semibold tracking-tight text-transparent sm:text-8xl [-webkit-background-clip:text]"><Counter to={r2(b.value)}/></p>
