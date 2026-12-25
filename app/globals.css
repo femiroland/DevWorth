@@ -22,3 +22,4 @@ body {
   max-width: 100%;
   overflow-x: clip;
 }
+.metal.bg-clip-text{-webkit-background-clip:text;background-clip:text;box-shadow:none}
